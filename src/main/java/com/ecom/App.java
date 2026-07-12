@@ -10,8 +10,7 @@ public class App {
 
     public static void main(String[] args) {
 
-        AnnotationConfigApplicationContext context=
-                new AnnotationConfigApplicationContext(AppConfig.class);
+        AnnotationConfigApplicationContext context= new AnnotationConfigApplicationContext(AppConfig.class);
 
         ProductService service = context.getBean(ProductService.class);
 
@@ -30,16 +29,16 @@ public class App {
         product.setCategory(category);
         product.setVendor(vendor);
 
-        // Task 1 - Insert
+        // Task 1-Insert
         service.save(product);
 
-        // Task 2 - Find By Id
+        // Task 2-Find
         System.out.println(service.findById(1L));
 
-        // Task 3 - Update Stock
+        // Task 3-Update
         service.updateStock(1L, 50);
 
-        // Task 4 - Count Products By Vendor
+        // Task 4-Count Products
         System.out.println(service.countProductsByVendor());
 
         context.close();
