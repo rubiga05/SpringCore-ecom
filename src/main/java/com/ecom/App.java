@@ -4,14 +4,13 @@ import com.ecom.model.Category;
 import com.ecom.model.Product;
 import com.ecom.model.Vendor;
 import com.ecom.service.ProductService;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class App {
 
     public static void main(String[] args) {
 
-        ApplicationContext context =
+        AnnotationConfigApplicationContext context=
                 new AnnotationConfigApplicationContext(AppConfig.class);
 
         ProductService service = context.getBean(ProductService.class);
@@ -43,6 +42,6 @@ public class App {
         // Task 4 - Count Products By Vendor
         System.out.println(service.countProductsByVendor());
 
-        ((AnnotationConfigApplicationContext) context).close();
+        context.close();
     }
 }
